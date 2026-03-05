@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventor Bros — The Ultimate Python Handbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --navy2: #112236;
+    --teal: #00C9B1;
+    --teal2: #00A896;
+    --teal-glow: rgba(0,201,177,0.15);
+    --white: #ffffff;
+    --gray: #8899AA;
+    --light: #F0F6FC;
+    --card-bg: #0F2236;
+    --border: rgba(0,201,177,0.2);
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events:none; z-index:0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    display: flex; align-items:center; justify-content:space-between;
+    padding: 0 2rem;
+    height: 60px;
+    background: rgba(13,27,42,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-brand {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--teal);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+  .nav-brand span { color: var(--white); }
+  .nav-links { display:flex; gap:1.5rem; }
+  .nav-links a {
+    font-size: 0.82rem;
+    color: var(--gray);
+    text-decoration: none;
+    font-family: 'Space Mono', monospace;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; flex-direction:column;
+    align-items: center; justify-content: center;
+    padding: 6rem 2rem 4rem;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(0,201,177,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,201,177,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 100%);
+  }
+  .hero-glow {
+    position:absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,201,177,0.12) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items:center; gap:0.5rem;
+    background: rgba(0,201,177,0.1);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.35rem 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--teal);
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before { content:'◆'; font-size:0.5rem; }
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    line-height: 1.0;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+  .hero-title .line1 { color: var(--white); display:block; }
+  .hero-title .line2 { color: var(--teal); display:block; }
+  .hero-title .line3 { color: var(--white); display:block; }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--gray);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+  .hero-stats {
+    display: flex; gap: 2.5rem;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.7s ease 0.3s both;
+  }
+  .stat { text-align:center; }
+  .stat-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.8rem; font-weight:700;
+    color: var(--teal);
+  }
+  .stat-lbl { font-size: 0.75rem; color: var(--gray); margin-top:0.2rem; }
+  .hero-cta {
+    display: flex; gap:1rem; flex-wrap:wrap; justify-content:center;
+    animation: fadeUp 0.7s ease 0.4s both;
+  }
+  .btn-primary {
+    background: var(--teal);
+    color: var(--navy);
+    padding: 0.8rem 2rem;
+    border-radius: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 20px rgba(0,201,177,0.3);
+  }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow: 0 0 30px rgba(0,201,177,0.5); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 0.8rem 2rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+
+  /* SECTIONS */
+  .section { position:relative; z-index:1; padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--teal);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    margin-bottom: 1rem;
+  }
+  .section-desc { color: var(--gray); max-width: 560px; line-height:1.7; margin-bottom: 3rem; }
+
+  /* CHAPTERS GRID */
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+  }
+  .chapter-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    display: flex; flex-direction:column; gap:0.8rem;
+    position: relative; overflow:hidden;
+  }
+  .chapter-card::before {
+    content:'';
+    position:absolute; top:0; left:0; right:0; height:2px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+    opacity:0; transition: opacity 0.2s;
+  }
+  .chapter-card:hover { transform:translateY(-4px); border-color: var(--teal2); box-shadow: 0 8px 30px rgba(0,201,177,0.1); }
+  .chapter-card:hover::before { opacity:1; }
+  .card-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--teal);
+    opacity:0.8;
+  }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+  .card-desc { font-size: 0.82rem; color: var(--gray); line-height:1.6; flex:1; }
+  .card-arrow {
+    align-self: flex-end;
+    color: var(--teal);
+    font-size: 1.1rem;
+    transition: transform 0.2s;
+  }
+  .chapter-card:hover .card-arrow { transform: translateX(4px); }
+
+  /* PROJECT CARDS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative; overflow:hidden;
+  }
+  .project-card::after {
+    content:'';
+    position:absolute; bottom:0; left:0; right:0; height:3px;
+    background: linear-gradient(90deg, var(--teal), var(--teal2));
+  }
+  .project-card:hover { transform:translateY(-4px); box-shadow: 0 12px 40px rgba(0,201,177,0.12); }
+  .project-badge {
+    display:inline-block;
+    background: rgba(0,201,177,0.12);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.25rem 0.8rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--teal);
+    margin-bottom: 1rem;
+  }
+  .project-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.2rem;
+    margin-bottom: 0.6rem;
+  }
+  .project-desc { font-size: 0.88rem; color: var(--gray); line-height:1.7; margin-bottom:1.2rem; }
+  .project-tags { display:flex; flex-wrap:wrap; gap:0.4rem; }
+  .tag {
+    background: rgba(255,255,255,0.05);
+    border-radius: 4px; padding: 0.2rem 0.6rem;
+    font-size: 0.72rem; color: var(--gray);
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    color: var(--gray);
+    font-size: 0.82rem;
+    font-family: 'Space Mono', monospace;
+    position: relative; z-index:1;
+  }
+  footer span { color: var(--teal); }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(20px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0 2rem;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="index.html">INVENTOR <span>BROS</span></a>
+  <div class="nav-links">
+    <a href="#chapters">Chapters</a>
+    <a href="#projects">Projects</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-badge">Python Programming Course</div>
+
+  <h1 class="hero-title">
+    <span class="line1">THE ULTIMATE</span>
+    <span class="line2">PYTHON</span>
+    <span class="line3">HANDBOOK</span>
+  </h1>
+
+  <p class="hero-sub">A complete beginner-to-advanced Python course by Inventor Bros. 13 chapters, 4 projects, and everything you need to become a Python programmer.</p>
+
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">13</div><div class="stat-lbl">Chapters</div></div>
+    <div class="stat"><div class="stat-num">30</div><div class="stat-lbl">Classes</div></div>
+    <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Projects</div></div>
+    <div class="stat"><div class="stat-num">2mo</div><div class="stat-lbl">Duration</div></div>
+  </div>
+
+  <div class="hero-cta">
+    <a href="chapter01.html" class="btn-primary">Start Learning →</a>
+    <a href="#chapters" class="btn-outline">View All Chapters</a>
+  </div>
+</section>
+
+<hr class="divider">
+
+<div class="section" id="chapters">
+  <div class="section-label">// curriculum</div>
+  <h2 class="section-title">All Chapters</h2>
+  <p class="section-desc">13 chapters covering Python from absolute zero to advanced topics. Each chapter includes code examples and a practice set.</p>
+
+  <div class="chapters-grid">
+    <a href="chapter01.html" class="chapter-card">
+      <div class="card-num">CHAPTER 01</div>
+      <div class="card-title">Modules, Comments & pip</div>
+      <div class="card-desc">Your first Python program, built-in vs external modules, pip package manager, and code comments.</div>
+      <div class="card-arrow">→</div>
+    </a>
+    <a href="chapter02.html" class="chapter-card">
+      <div class="card-num">CHAPTER 02</div>
+      <div class="card-title">Variables & Data Types</div>
+      <div class="card-desc">Variables, int/float/str/bool, operators, type casting, and the input() function.</div>
+      <div class="card-arrow">→</div>
+    </a>
+    <a href="chapter03.html" class="chapter-card">
+      <div class="card-num">CHAPTER 03</div>
+      <div class="card-title">Strings</div>
+      <div class="card-desc">String creation, slicing, indexing, essential string functions, and escape sequences.</div>
+      <div class="card-arrow">→</div>
+    </a>
+    <a href="chapter04.html" class="chapter-card">
+      <div class="card-num">CHAPTER 04</div>
+      <div class="card-title">Lists & Tuples</div>
+      <div class="card-desc">Lists, list methods, tuples, and the key difference between mutable and immutable collections.</div>
+      <div class="card-arrow">→</div>
+    </a>
+    <a href="chapter05.html" class="chapter-card">
+      <div class="card-num">CHAPTER 05</div>
+      <div class="card-title">Dictionary & Sets</div>
+      <div class="card-desc">Key-value pairs, dictionary methods, sets, and set operations.</div>
+      <div class="card-arrow">→</div>
+    </a>
+    <a href="chapter06.html" class="chapter-card">
+      <div class="card-num">CHAPTER 06</div>
+      <div class="card-title">Conditional Expressions</div>
+      <div class="card-desc">if / else / elif, relational operators, logical operators, and nested conditions.</div>
+      <div class="card-arrow">→</div>
+    </a>
+    <a href="chapter07.html" class="chapter-card">
+      <div class="card-num">CHAPTER 07</div>
+      <div class="card-title">Loops in Python</div>
+      <div class="card-desc">while loop, for loop, range(), break, continue, and pass statements.</div>
+      <div class="card-arrow">→</div>
+    </a>
+    <a href="chapter08.html" class="chapter-card">
+      <div class="card-num">CHAPTER 08</div>
+      <div class="card-title">Functions & Recursion</div>
+      <div class="card-desc">Defining functions, arguments, return values, default parameters, and recursion.</div>
+      <div class="card-arrow">→</div>
+    </a>
+    <a href="chapter09.html" class="chapter-card">
+      <div class="card-num">CHAPTER 09</div>
+      <div class="card-title">File I/O</div>
+      <div class="card-desc">Reading and writing files, file modes, readline(), and the with statement.</div>
+      <div class="card-arrow">→</div>
+    </a>
+    <a href="chapter10.html" class="chapter-card">
+      <div class="card-num">CHAPTER 10</div>
+      <div class="card-title">Object Oriented Programming</div>
+      <div class="card-desc">Classes, objects, __init__, self, class attributes, instance attributes, and static methods.</div>
+      <div class="card-arrow">→</div>
+    </a>
+    <a href="chapter11.html" class="chapter-card">
+      <div class="card-num">CHAPTER 11</div>
+      <div class="card-title">Inheritance & More OOP</div>
+      <div class="card-desc">Single/multiple/multilevel inheritance, super(), @property, and operator overloading.</div>
+      <div class="card-arrow">→</div>
+    </a>
+    <a href="chapter12.html" class="chapter-card">
+      <div class="card-num">CHAPTER 12</div>
+      <div class="card-title">Advanced Python 1</div>
+      <div class="card-desc">Walrus operator, type hints, match case, exception handling, and list comprehensions.</div>
+      <div class="card-arrow">→</div>
+    </a>
+    <a href="chapter13.html" class="chapter-card">
+      <div class="card-num">CHAPTER 13</div>
+      <div class="card-title">Advanced Python 2</div>
+      <div class="card-desc">Virtual environments, lambda functions, map/filter/reduce, join, and format methods.</div>
+      <div class="card-arrow">→</div>
+    </a>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section" id="projects">
+  <div class="section-label">// projects</div>
+  <h2 class="section-title">Projects</h2>
+  <p class="section-desc">Build real programs to apply what you've learned. 2 mini projects and 2 mega projects.</p>
+
+  <div class="projects-grid">
+    <a href="project-mini1.html" class="project-card">
+      <div class="project-badge">MINI PROJECT 01</div>
+      <div class="project-title">Snake, Water, Gun</div>
+      <div class="project-desc">Build the classic game in Python. The computer picks randomly and you compete against it using if/else logic and the random module.</div>
+      <div class="project-tags">
+        <span class="tag">random</span><span class="tag">if/else</span><span class="tag">while loop</span>
+      </div>
+    </a>
+    <a href="project-mini2.html" class="project-card">
+      <div class="project-badge">MINI PROJECT 02</div>
+      <div class="project-title">The Perfect Guess</div>
+      <div class="project-desc">A number guessing game where the computer picks a secret number between 1–100 and the player has to guess it with hints.</div>
+      <div class="project-tags">
+        <span class="tag">random</span><span class="tag">while loop</span><span class="tag">input()</span>
+      </div>
+    </a>
+    <a href="project-mega1.html" class="project-card">
+      <div class="project-badge">MEGA PROJECT 01</div>
+      <div class="project-title">Jarvis Voice Assistant</div>
+      <div class="project-desc">Build a voice-activated AI assistant that opens websites, plays music, reads news, and answers questions using OpenAI GPT.</div>
+      <div class="project-tags">
+        <span class="tag">speech_recognition</span><span class="tag">pyttsx3</span><span class="tag">openai</span><span class="tag">requests</span>
+      </div>
+    </a>
+    <a href="project-mega2.html" class="project-card">
+      <div class="project-badge">MEGA PROJECT 02</div>
+      <div class="project-title">Auto Reply Chatbot</div>
+      <div class="project-desc">An AI-powered bot that reads a chat application and automatically sends funny roast replies using OpenAI GPT and keyboard automation.</div>
+      <div class="project-tags">
+        <span class="tag">pyautogui</span><span class="tag">pyperclip</span><span class="tag">openai</span><span class="tag">time</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <p>© <span>Inventor Bros</span> — The Ultimate Python Handbook &nbsp;|&nbsp; Python Programming Course</p>
+</footer>
+
+</body>
+</html>

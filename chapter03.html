@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CHAPTER 03 — Strings | Inventor Bros Python Handbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B2A; --navy2: #112236; --teal: #00C9B1; --teal2: #00A896;
+    --teal-glow: rgba(0,201,177,0.15); --white: #ffffff; --gray: #8899AA;
+    --light: #F0F6FC; --card-bg: #0F2236; --border: rgba(0,201,177,0.2);
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--navy); color:var(--white); font-family:'Inter',sans-serif; min-height:100vh; overflow-x:hidden; }
+  body::before { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events:none; z-index:0; }
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 2rem; height:60px; background:rgba(13,27,42,0.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+  .nav-brand { font-family:'Syne',sans-serif; font-weight:800; font-size:1.05rem; color:var(--teal); letter-spacing:0.05em; text-decoration:none; }
+  .nav-brand span { color:var(--white); }
+  .nav-links { display:flex; gap:1.2rem; align-items:center; }
+  .nav-links a { font-size:0.78rem; color:var(--gray); text-decoration:none; font-family:'Space Mono',monospace; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--teal); }
+  .nav-home { background:rgba(0,201,177,0.1); border:1px solid var(--border); border-radius:6px; padding:0.3rem 0.8rem !important; color:var(--teal) !important; }
+  .page-wrap { max-width:860px; margin:0 auto; padding:5.5rem 2rem 4rem; position:relative; z-index:1; }
+  .ch-header { margin-bottom:2.5rem; animation:fadeUp 0.5s ease both; }
+  .ch-num { font-family:'Space Mono',monospace; font-size:0.72rem; color:var(--teal); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.5rem; }
+  .ch-title { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(2rem,5vw,3rem); line-height:1.1; margin-bottom:0.8rem; }
+  .ch-desc { color:var(--gray); font-size:1rem; line-height:1.7; max-width:600px; }
+  .ch-line { height:2px; background:linear-gradient(90deg,var(--teal),transparent); margin:2rem 0; border:none; }
+  .section-block { margin-bottom:2.5rem; animation:fadeUp 0.5s ease both; }
+  .section-block + .section-block { border-top:1px solid rgba(0,201,177,0.08); padding-top:2rem; }
+  .sec-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1.1rem; color:var(--teal); margin-bottom:1rem; display:flex; align-items:center; gap:0.6rem; }
+  .sec-title::before { content:''; display:inline-block; width:3px; height:1em; background:var(--teal); border-radius:2px; }
+  p.body-text { font-size:0.95rem; color:#CBD8E7; line-height:1.8; margin-bottom:0.8rem; }
+  .code-block { background:#0A1929; border:1px solid var(--border); border-radius:10px; padding:1.4rem 1.6rem; margin:1rem 0; overflow-x:auto; position:relative; }
+  .code-block::before { content:'python'; position:absolute; top:0.5rem; right:0.8rem; font-family:'Space Mono',monospace; font-size:0.65rem; color:rgba(0,201,177,0.4); text-transform:uppercase; }
+  .code-block code { font-family:'Space Mono',monospace; font-size:0.85rem; color:#A8D8C8; line-height:1.7; white-space:pre; display:block; }
+  .code-block .kw { color:#FF79C6; } .code-block .fn { color:#50FA7B; }
+  .code-block .st { color:#F1FA8C; } .code-block .cm { color:#6272A4; }
+  .code-block .nb { color:#8BE9FD; } .code-block .num { color:#BD93F9; }
+  ul.bullet-list { list-style:none; padding:0; margin:0.5rem 0 1rem; }
+  ul.bullet-list li { padding:0.4rem 0 0.4rem 1.4rem; position:relative; font-size:0.92rem; color:#CBD8E7; line-height:1.7; }
+  ul.bullet-list li::before { content:'▸'; position:absolute; left:0; color:var(--teal); font-size:0.75rem; top:0.55rem; }
+  .note-box { background:rgba(0,201,177,0.06); border:1px solid rgba(0,201,177,0.2); border-left:3px solid var(--teal); border-radius:0 8px 8px 0; padding:1rem 1.2rem; margin:1rem 0; font-size:0.88rem; color:var(--gray); line-height:1.7; }
+  .note-box strong { color:var(--teal); }
+  .data-table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:0.87rem; }
+  .data-table th { background:var(--navy2); color:var(--teal); font-family:'Space Mono',monospace; font-size:0.75rem; padding:0.7rem 1rem; text-align:left; border-bottom:1px solid var(--border); }
+  .data-table td { padding:0.65rem 1rem; border-bottom:1px solid rgba(255,255,255,0.04); color:#CBD8E7; }
+  .data-table tr:last-child td { border-bottom:none; }
+  .data-table tr:nth-child(even) td { background:rgba(255,255,255,0.02); }
+  .data-table td:first-child { font-family:'Space Mono',monospace; color:var(--teal); font-size:0.82rem; }
+  .practice-box { background:var(--card-bg); border:1px solid var(--border); border-radius:12px; padding:1.8rem; margin-top:2rem; }
+  .practice-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1.1rem; margin-bottom:1.2rem; display:flex; align-items:center; gap:0.6rem; }
+  .practice-title span { background:var(--teal); color:var(--navy); border-radius:4px; padding:0.15rem 0.5rem; font-size:0.75rem; font-family:'Space Mono',monospace; }
+  ol.practice-list { padding-left:0; list-style:none; }
+  ol.practice-list li { padding:0.6rem 0 0.6rem 2.2rem; position:relative; font-size:0.9rem; color:#CBD8E7; line-height:1.7; border-bottom:1px solid rgba(255,255,255,0.04); counter-increment:practice-counter; }
+  ol.practice-list { counter-reset:practice-counter; }
+  ol.practice-list li::before { content:counter(practice-counter); position:absolute; left:0; top:0.55rem; width:1.5rem; height:1.5rem; background:rgba(0,201,177,0.12); border:1px solid var(--border); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Space Mono',monospace; font-size:0.7rem; color:var(--teal); text-align:center; line-height:1.5rem; }
+  ol.practice-list li:last-child { border-bottom:none; }
+  .nav-footer { display:flex; justify-content:space-between; align-items:center; margin-top:3rem; padding-top:2rem; border-top:1px solid var(--border); }
+  .nav-btn { display:flex; align-items:center; gap:0.5rem; text-decoration:none; font-family:'Space Mono',monospace; font-size:0.8rem; color:var(--gray); transition:color 0.2s; }
+  .nav-btn:hover { color:var(--teal); }
+  .nav-btn.next { background:rgba(0,201,177,0.1); border:1px solid var(--border); border-radius:8px; padding:0.6rem 1.2rem; color:var(--teal); }
+  .nav-btn.next:hover { background:rgba(0,201,177,0.2); }
+  footer { border-top:1px solid var(--border); padding:2rem; text-align:center; color:var(--gray); font-size:0.78rem; font-family:'Space Mono',monospace; position:relative; z-index:1; }
+  footer span { color:var(--teal); }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-brand" href="index.html">INVENTOR <span>BROS</span></a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-home">⌂ Home</a>
+    <a href="#practice">Practice Set</a>
+  </div>
+</nav>
+<div class="page-wrap">
+  <div class="ch-header">
+    <div class="ch-num">CHAPTER 03</div>
+    <h1 class="ch-title">Strings</h1>
+    <p class="ch-desc">String creation, slicing, indexing, essential string functions, and escape sequences.</p>
+  </div>
+  <hr class="ch-line">
+  <div class="section-block"><div class="sec-title">What are Strings?</div><p class="body-text">A <strong>string</strong> is a sequence of characters. You can write strings in three ways:</p><div class="code-block"><code>a = 'hello'        # single quotes
+b = "hello"        # double quotes
+c = '''hello       # triple quotes (for multi-line)
+world'''</code></div></div><div class="section-block"><div class="sec-title">String Slicing & Indexing</div><p class="body-text">Each character in a string has an index starting from 0. You can extract parts of a string using slicing:</p><div class="code-block"><code>name = "Python"
+name[0]       # 'P'  — first character
+name[0:3]     # 'Pyt' — index 0 to 2
+name[-1]      # 'n'  — last character
+name[::2]     # 'Pto' — every 2nd character</code></div></div><div class="section-block"><div class="sec-title">String Functions</div><table class="data-table"><thead><tr><th>Function</th><th>What it does</th><th>Example</th></tr></thead><tbody><tr><td>len(s)</td><td>Length of string</td><td>len('hello') → 5</td></tr><tr><td>s.upper()</td><td>Uppercase</td><td>'hi'.upper() → 'HI'</td></tr><tr><td>s.lower()</td><td>Lowercase</td><td>'HI'.lower() → 'hi'</td></tr><tr><td>s.capitalize()</td><td>Capitalize first letter</td><td>'asad'.capitalize() → 'Asad'</td></tr><tr><td>s.replace(a,b)</td><td>Replace a with b</td><td>'cat'.replace('c','b') → 'bat'</td></tr><tr><td>s.find(w)</td><td>Index of first occurrence</td><td>'hello'.find('l') → 2</td></tr><tr><td>s.count(c)</td><td>Count occurrences</td><td>'hello'.count('l') → 2</td></tr><tr><td>s.strip()</td><td>Remove whitespace</td><td>' hi '.strip() → 'hi'</td></tr><tr><td>s.endswith(x)</td><td>Check ending</td><td>'hello'.endswith('lo') → True</td></tr></tbody></table></div><div class="section-block"><div class="sec-title">Escape Sequences</div><p class="body-text">Special characters that start with a backslash <strong>\</strong>:</p><ul class="bullet-list"><li>\n — New line</li><li>\t — Tab space</li><li>\\ — Backslash itself</li><li>\' — Single quote</li><li>\" — Double quote</li></ul><div class="code-block"><code>print("Hello\nWorld")   # prints on two lines
+print("Name:\tAsad")   # prints with tab space</code></div></div><div class="practice-box" id="practice"><div class="practice-title">Practice Set <span>exercises</span></div><ol class="practice-list"><li>Display a user-entered name followed by 'Good Morning!'.</li><li>Fill in a letter template with name and date using string methods.</li><li>Write a program to detect if a string contains double spaces.</li><li>Replace all double spaces with single spaces.</li><li>Format a short message using at least 3 escape sequence characters.</li></ol></div>
+  <div class="nav-footer"><a href="chapter02.html" class="nav-btn">← Chapter 02</a><a href="chapter04.html" class="nav-btn next">Chapter 04 →</a></div>
+</div>
+<footer><p>© <span>Inventor Bros</span> — The Ultimate Python Handbook</p></footer>
+</body>
+</html>
